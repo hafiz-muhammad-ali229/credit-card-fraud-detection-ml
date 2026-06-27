@@ -1,113 +1,87 @@
 # Credit Card Fraud Detection System
 
 ## Overview
-This project implements a machine learning pipeline for detecting fraudulent credit card transactions. The system uses a Random Forest classifier trained on an imbalanced dataset and exposes predictions through a FastAPI REST API.
+
+This project implements a machine learning pipeline for detecting fraudulent credit card transactions. A Random Forest classifier is trained on an imbalanced dataset using SMOTE to improve fraud detection performance. The trained model is deployed as a FastAPI REST API and containerized with Docker for consistent deployment.
 
 ## Features
-- Data preprocessing and exploratory data analysis
-- Handling class imbalance using SMOTE
-- Random Forest model for fraud detection
-- FastAPI REST API for real-time predictions
-- Docker containerization for easy deployment
+
+* Data preprocessing and exploratory data analysis
+* Class imbalance handling using SMOTE
+* Random Forest classifier for fraud detection
+* FastAPI REST API for real-time predictions
+* Docker containerization for reproducible deployment
 
 ## Tech Stack
-Python  
-Scikit-learn  
-FastAPI  
-Docker  
-NumPy  
+
+* Python
+* Scikit-learn
+* FastAPI
+* Docker
+* NumPy
 
 ## API Endpoint
 
 ### Predict Fraud Transaction
 
-POST `/predict`
+**POST** `/predict`
 
-Example input:
-# Credit Card Fraud Detection System
+Example request:
 
-## Overview
-This project implements a machine learning pipeline for detecting fraudulent credit card transactions. The system uses a Random Forest classifier trained on an imbalanced dataset and exposes predictions through a FastAPI REST API.
-
-## Features
-- Data preprocessing and exploratory data analysis
-- Handling class imbalance using SMOTE
-- Random Forest model for fraud detection
-- FastAPI REST API for real-time predictions
-- Docker containerization for easy deployment
-
-## Tech Stack
-Python  
-Scikit-learn  
-FastAPI  
-Docker  
-NumPy  
-
-## API Endpoint
-
-### Predict Fraud Transaction
-
-POST `/predict`
-
-Example input:
-# Credit Card Fraud Detection System
-
-## Overview
-This project implements a machine learning pipeline for detecting fraudulent credit card transactions. The system uses a Random Forest classifier trained on an imbalanced dataset and exposes predictions through a FastAPI REST API.
-
-## Features
-- Data preprocessing and exploratory data analysis
-- Handling class imbalance using SMOTE
-- Random Forest model for fraud detection
-- FastAPI REST API for real-time predictions
-- Docker containerization for easy deployment
-
-## Tech Stack
-Python  
-Scikit-learn  
-FastAPI  
-Docker  
-NumPy  
-
-## API Endpoint
-
-### Predict Fraud Transaction
-
-POST `/predict`
-
-Example input:
+```json
 {
-"features": [0.0, -1.35, -0.07, ..., 149.62]
+  "features": [0.0, -1.35, -0.07, ..., 149.62]
 }
-Response:
-{"Prediction":"Fraud Transaction"}
+```
+
+Example response:
+
+```json
+{
+  "Prediction": "Fraud Transaction"
+}
+```
 
 ## Run Locally
 
-Install dependencies:
-pip install -r requirements.txt
+Install the required dependencies:
 
-Run the API:
+```bash
+pip install -r requirements.txt
+```
+
+Run the FastAPI server:
+
+```bash
+uvicorn app:app --reload
+```
+
+API documentation:
+
+```
 http://localhost:8000/docs
+```
 
 ## Run with Docker
 
-Build container:
-docker build -t fraud-detection-api
-Run container:
+Build the Docker image:
+
+```bash
+docker build -t fraud-detection-api .
+```
+
+Run the container:
+
+```bash
 docker run -p 8000:8000 fraud-detection-api
+```
 
 ## Dataset
 
-The dataset is available on Kaggle:
+The project uses the Credit Card Fraud Detection dataset available on Kaggle:
 
 https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 
 ## Author
 
 Hafiz Muhammad Ali
-Save it.
-Then run:
-git add README.md
-git commit -m "Add project README"
-git push
